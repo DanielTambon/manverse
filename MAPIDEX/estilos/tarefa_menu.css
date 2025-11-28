@@ -1,0 +1,901 @@
+/* ================== RESET / BASE ================== */
+* {
+    font-family: "Barlow", sans-serif;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden; /* evita barra horizontal */
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* ================== HEADER ================== */
+
+header {
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 80px;
+    border-bottom: 1px solid #000;
+    padding: 10px 20px;
+}
+
+.ladoEsquerdo,
+.ladoDireito {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap; /* permite quebrar em tela menor */
+}
+
+#logo {
+    width: 68px;
+    height: 68px;
+}
+
+.menuButao {
+    width: 156px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.ladoEsquerdo .menuButao {
+    border-radius: 10px;
+    background: #ADCBD2;
+}
+
+.ladoDireito button {
+    border-radius: 8px;
+    background: #262626;
+    color: #FFF;
+    padding: 8px 16px;
+    border: none;
+    cursor: pointer;
+}
+
+/* ================== MENU SUPERIOR (ABAS) ================== */
+
+.menuControle {
+    background: #ECECEC;
+    color: #000;
+    border-radius: 100px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    overflow-x: auto;        /* se estourar, pode rolar na horizontal */
+}
+
+.menuSuspenso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;               /* antes era 150px – muito grande */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;         /* permite quebrar linha em telas médias */
+}
+
+.menuSuspenso li {
+    background: #ECECEC;
+    color: #000;
+    border-radius: 100px;
+    padding: 15px 30px;
+    cursor: pointer;
+    transition: background 0.3s;
+    white-space: nowrap;     /* não quebra o texto em 2 linhas */
+}
+
+.menuSuspenso li:hover {
+    background: #d5d5d5;
+}
+
+/* ================== PÁGINAS / SEÇÕES ================== */
+
+#Dashboard,
+#Tarefas,
+#Estatisticas,
+#Usuarios,
+#Relatorios {
+    display: none; /* JS troca pra block */
+}
+
+/* ================== LAYOUT DAS 3 COLUNAS ================== */
+
+.tarefaSituacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 20px 0;
+}
+
+.coluna {
+    flex: 1;
+    min-height: 280px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #f7f7f7;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Cores por coluna (Dashboard e Tarefas) */
+.coluna-pendente {
+    background: #fffbe6;
+}
+
+.coluna-andamento {
+    background: #e7f0ff;
+}
+
+.coluna-concluida {
+    background: #e6ffef;
+}
+
+/* Cabeçalho das colunas (título + badge) */
+
+.coluna-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.coluna-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+}
+
+/* Badges de quantidade (Dashboard e Tarefas) */
+.coluna-header .badge,
+.coluna-header .badge-coluna {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* listas em todas as colunas (Dashboard + Tarefas) */
+#listaPendente,
+#listaandamento,
+#listaConcluida,
+#listaPendenteT,
+#listaAndamentoT,
+#listaConcluidaT,
+.lista-tarefas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ================== CARDS DE TAREFA (PADRÃO) ================== */
+
+.card-tarefa {
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid #e3e3e3;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Cores por status (para aba Tarefas) */
+.card-tarefa.pendente {
+    background: #fffbe6;
+}
+
+.card-tarefa.andamento {
+    background: #e9f2ff;
+}
+
+.card-tarefa.concluida {
+    background: #e8ffef;
+}
+
+/* Topo do card (aba Tarefas – título + editar/excluir) */
+.topo-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topo-card .titulo {
+    font-size: 16px;
+    font-weight: 700;
+    color: #000;
+}
+
+.acoes-card {
+    display: flex;
+    gap: 6px;
+}
+
+.acoes-card button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Topo do card (Dashboard – tags) */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-tags {
+    display: flex;
+    gap: 6px;
+}
+
+.tag {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.tag-novo {
+    background: #fff191;
+    color: #8a6a00;
+}
+
+.tag-alta {
+    background: #ffccd0;
+    color: #a30018;
+}
+
+/* Título / descrição genéricos (funciona pra Dashboard e Tarefas) */
+
+.card-titulo,
+.card-tarefa .titulo {
+    font-size: 16px;
+    font-weight: 700;
+    color: #000;
+}
+
+.card-descricao,
+.card-tarefa .descricao {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.3;
+}
+
+/* Infos (responsável, prazo, etc.) */
+
+.card-meta,
+.info-card {
+    font-size: 12px;
+    color: #555;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* badge de prioridade na aba Tarefas */
+
+.linha-badges {
+    display: flex;
+    gap: 6px;
+    margin: 2px 0;
+}
+
+.badge-prioridade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #ffd26f;
+    color: #8a4b00;
+}
+
+/* Botões de ação dentro do card */
+
+.card-actions-status {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.btn-acao {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    background: #f0f0f0;
+    font-size: 12px;
+}
+
+.btn-acao:hover {
+    background: #ddd;
+}
+
+/* Mensagem de bloqueado quando não pode agir no Dashboard */
+
+.bloqueado {
+    background: #eee;
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* ================== TOPO DA ABA TAREFAS ================== */
+
+.topo-tarefas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+/* botão "+ Nova Tarefa" */
+
+.btn-add {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-add:hover {
+    background: #333;
+}
+
+/* ================== MODAL (NOVAS / EDITAR TAREFA) ================== */
+
+.hidden {
+    display: none !important;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(3px);
+    z-index: 20;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    width: 400px;
+    max-width: 95vw;
+    z-index: 30;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-content h2 {
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+.modal-content label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 6px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background: #fff;
+    color: #333;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus {
+    border-color: #0033dd;
+    box-shadow: 0 0 4px #0033dd55;
+}
+
+.modal-botoes {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.btn-cancelar {
+    background: #f5f5f5;
+    border-radius: 8px;
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-cancelar:hover {
+    background: #e0e0e0;
+}
+
+/* ============= RESPONSIVIDADE ============= */
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 10px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .menuControle {
+        border-radius: 20px;
+        padding: 10px;
+    }
+
+    .menuSuspenso {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .menuSuspenso li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .tarefaSituacao {
+        flex-direction: column;
+    }
+
+    .coluna {
+        width: 100%;
+    }
+
+    .modal {
+        width: 90vw;
+        padding: 20px;
+    }
+}
+/* ======= TABELA DE USUÁRIOS ======= */
+
+.tabela-usuarios-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    margin-top: 20px;
+}
+
+.tabela-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabela-usuarios th {
+    text-align: left;
+    padding: 12px;
+    font-weight: 700;
+    color: #333;
+}
+
+.tabela-usuarios td {
+    padding: 12px;
+    border-top: 1px solid #e6e6e6;
+    font-size: 14px;
+}
+
+.usuario-perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.usuario-perfil .circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #d9d9d9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #555;
+}
+
+.status-ativo {
+    color: #0c8c28;
+    font-weight: 700;
+}
+
+.status-inativo {
+    color: #b80000;
+    font-weight: 700;
+}
+
+.acao-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px;
+}
+
+.acao-btn.edit { color: #1b5dbf; }
+.acao-btn.delete { color: #d40000; }
+
+/* REPONSIVO */
+@media(max-width:900px){
+    .tabela-usuarios td, .tabela-usuarios th {
+        padding: 8px;
+        font-size: 13px;
+    }
+}
+/* ========== ESTATÍSTICAS (DASHBOARD) ========== */
+
+.estat-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.estat-card {
+    flex: 1;
+    min-width: 140px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.estat-label {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+.estat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #000;
+}
+
+.estat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.estat-panel {
+    flex: 1;
+    min-width: 260px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.estat-panel h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.estat-sub {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 12px;
+}
+
+/* barra de progresso */
+
+.barra-progresso {
+    width: 100%;
+    height: 10px;
+    background: #e5e5e5;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.barra-progresso-preenchida {
+    height: 100%;
+    width: 0%;
+    background: #111;
+    transition: width 0.3s ease;
+}
+
+.estat-footer {
+    font-size: 12px;
+    color: #555;
+}
+
+/* prioridades */
+
+.estat-prioridade-linhas {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.estat-prioridade-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.estat-prioridade-valor {
+    font-weight: 700;
+}
+
+/* equipe */
+
+.estat-equipe-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* produtividade */
+
+.estat-produtividade-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.estat-prod-item {
+    font-size: 13px;
+}
+
+.estat-prod-topo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.estat-prod-barra {
+    width: 100%;
+    height: 8px;
+    background: #e5e5e5;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.estat-prod-preenchida {
+    height: 100%;
+    width: 0%;
+    background: #111;
+    transition: width 0.3s ease;
+}
+
+/* responsivo estatísticas */
+@media (max-width: 900px) {
+    .estat-cards {
+        flex-direction: column;
+    }
+}
+/* ========== RELATÓRIOS ========== */
+
+.rel-subtitulo {
+    font-size: 14px;
+    color: #777;
+    margin-top: 4px;
+    margin-bottom: 16px;
+}
+
+.rel-panel {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    margin-bottom: 18px;
+}
+
+.rel-filtros h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.rel-texto-menor {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+.rel-filtros-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 18px;
+    margin-top: 8px;
+}
+
+.rel-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.rel-field input,
+.rel-field select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    font-size: 14px;
+    outline: none;
+    background: #f8f8f8;
+}
+
+.rel-field input:focus,
+.rel-field select:focus {
+    border-color: #111;
+    background: #fff;
+}
+
+.rel-field-botao {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.btn-relatorio {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-relatorio:hover {
+    background: #333;
+}
+
+/* cards */
+
+.rel-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.rel-card {
+    flex: 1;
+    min-width: 170px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.rel-card-label {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.rel-card-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #000;
+}
+
+.rel-card-sub {
+    font-size: 11px;
+    color: #999;
+    margin-top: 4px;
+}
+
+/* detalhes */
+
+.rel-detalhes-header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 10px;
+}
+
+.rel-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+}
+
+.rel-tabela th,
+.rel-tabela td {
+    padding: 10px 8px;
+    font-size: 13px;
+    border-top: 1px solid #eee;
+    text-align: left;
+}
+
+.rel-tabela th {
+    font-weight: 700;
+    color: #333;
+}
+
+.rel-sem-registro {
+    text-align: center;
+    color: #777;
+    padding: 18px 0;
+}
+
+/* responsivo relatórios */
+
+@media (max-width: 900px) {
+    .rel-filtros-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rel-cards {
+        flex-direction: column;
+    }
+}
